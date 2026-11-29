@@ -56,7 +56,9 @@ footer{border-top:1px solid var(--border);padding:1.5rem;text-align:center}
 .footer-links{display:flex;gap:1.5rem;justify-content:center;margin-bottom:.5rem}
 .footer-links a{font-size:.75rem;color:var(--dim);text-decoration:none}.footer-links a:hover{color:var(--or)}
 .footer-copy{font-size:.65rem;color:#444}
-@media(max-width:420px){h1{font-size:1.6rem}.header-cta{display:none}.badges{flex-direction:column}.badge{justify-content:center}}
+@media(max-width:420px){h1{font-size:1.6rem}.badges{flex-direction:column}.badge{justify-content:center}}
+.cta.flash{animation:ctaflash 1.2s ease}
+@keyframes ctaflash{0%{box-shadow:0 0 0 0 rgba(241,90,34,0)}30%{box-shadow:0 0 0 3px rgba(241,90,34,.9)}100%{box-shadow:0 0 0 0 rgba(241,90,34,0)}}
 </style></head><body>
 <header><a href="/" class="header-brand"><span class="hi">i</span><span class="hc">Crave</span></a><a class="header-cta" href="#get-app">Get the app</a></header>
 <main class="content"><nav class="crumbs"><a href="/">Home</a><span>›</span><a href="/best/">Bay Area</a><span>›</span><a href="/best/oakland/">Oakland</a><span>›</span>Vermicelli</nav>
@@ -67,4 +69,20 @@ footer{border-top:1px solid var(--border);padding:1.5rem;text-align:center}
 <h2>Vermicelli in other cities</h2><div class="chips"><a class="chip" href="/best/san-jose/vermicelli/">San Jose</a><a class="chip" href="/best/san-francisco/vermicelli/">San Francisco</a><a class="chip" href="/best/san-mateo/vermicelli/">San Mateo</a></div>
 <h2>More Oakland lists</h2><div class="chips"><a class="chip" href="/best/oakland/tikka-masala/">Tikka Masala</a><a class="chip" href="/best/oakland/naan/">Naan</a><a class="chip" href="/best/oakland/samosa/">Samosa</a><a class="chip" href="/best/oakland/curry/">Curry</a><a class="chip" href="/best/oakland/">All 43 lists →</a></div>
 <p class="disclaim">iCrave is not affiliated with the restaurants listed. Details can change, so check before you go.</p></main>
-<footer><div class="footer-links"><a href="/">Home</a><a href="/best/">Best Dishes</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></div><div class="footer-copy">&copy; 2026 Wellglory LLC</div></footer></body></html>
+<footer><div class="footer-links"><a href="/">Home</a><a href="/best/">Best Dishes</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></div><div class="footer-copy">&copy; 2026 Wellglory LLC</div></footer>
+<script>
+(function(){
+  var a=document.querySelector('.header-cta'), cta=document.getElementById('get-app');
+  if(!a||!cta) return;
+  var b=cta.querySelectorAll('.badge'), ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&b[0]){a.href=b[0].href;return;}
+  if(/Android/.test(ua)&&b[1]){a.href=b[1].href;return;}
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    cta.scrollIntoView({behavior:'smooth',block:'center'});
+    cta.classList.remove('flash'); void cta.offsetWidth; cta.classList.add('flash');
+  });
+})();
+</script>
+</body></html>
